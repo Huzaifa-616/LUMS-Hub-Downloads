@@ -1,0 +1,42 @@
+# Puts finished installers into a release on this page. Only the owner can start it.
+# The links are short-lived ones to the build's files. Each file must match its checksum.
+name: Publish installers
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release to add the files to, such as v2.1.1. It must exist, a draft is fine.
+        required: true
+      links:
+        description: Links to the zipped build files, separated by spaces
+        required: true
+      checksums:
+        description: 'sha256:name for each installer, separated by spaces'
+        required: true
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - env:
+          TAG: ${{ inputs.tag }}
+          LINKS: ${{ inputs.links }}
+          CHECKSUMS: ${{ inputs.checksums }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir files && n=0
+          for link in $LINKS; do
+            echo "::add-mask::$link"
+            n=$((n+1)); curl -sSfL --retry 3 -o "$n.zip" "$link" &
+          done
+          wait
+          for z in *.zip; do unzip -q "$z" -d files; done
+          cd files
+          for c in $CHECKSUMS; do echo "${c%%:*}  ${c#*:}"; done | tee ../sums.txt
+          sha256sum -c --strict ../sums.txt
+          test "$(ls | sort | tr '\n' ' ')" = "$(cut -d' ' -f3 ../sums.txt | sort | tr '\n' ' ')" || { echo '::error::There are files without a checksum'; exit 1; }
+          gh release upload "$TAG" --clobber -- *
