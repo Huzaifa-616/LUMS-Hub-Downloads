@@ -56,7 +56,9 @@ Open LUMS Hub and connect the services you use with your own LUMS account. You c
 ## Your data
 - Your sign-ins, marks and messages are kept on your own device. LUMS Hub has no server of its own.
 - The app talks to the services you connect, to the PDC menu page, and to GitHub to look for a new version.
-- On a computer, the assistant searches your messages and course files without sending them anywhere. If you have Google's Antigravity installed, you can choose to turn on written answers. That sends your question and the matching messages, marks or file pages to Google. It is off until you turn it on.
+- Your sign-in for the Registrar's portal is only used to read course outlines, for the weightages.
+- On a computer, the search panel looks through your messages and course files without sending them anywhere.
+- To find internships and scholarships, a computer looks again at a few likely emails you have already read, and keeps their text on your device. It never opens unread ones.
 
 ## Updates
 The app tells you when there is a new version. On Windows, Mac and Android you can update from inside the app. On iPhone, install the new file the same way as the first time.
