@@ -26,6 +26,7 @@ Your device will warn you, because the app is not signed with a paid Microsoft o
 2. If you see "Windows protected your PC", click **More info**, then **Run anyway**.
 3. Yakja installs, opens, and adds a shortcut to your desktop.
 4. If the Windows Firewall asks about Yakja, click **Allow**. This lets your own phone sync with your laptop over the Wi-Fi. Without a phone you can also click Cancel.
+   If the phone finds the laptop on one Wi-Fi but not on another, search for **Allow an app through Windows Firewall** in the Start menu, click **Change settings**, and tick both **Private** and **Public** next to Yakja (it can also be listed as lums hub.exe).
 
 ### Mac
 1. Open the downloaded file and drag **Yakja** onto **Applications**.
